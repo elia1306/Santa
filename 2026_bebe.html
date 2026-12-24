@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>🎅 給貝貝的聖誕驚喜 🎄</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: radial-gradient(circle at top, #1f4d3a 0%, #0f291e 55%, #091712 100%);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-x: hidden;
+      position: relative;
+    }
+    .snow {
+      position: fixed;
+      top: -10px;
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 1.2rem;
+      pointer-events: none;
+      animation: fall linear infinite;
+      z-index: 0;
+    }
+    @keyframes fall {
+      to { transform: translateY(105vh) rotate(360deg); }
+    }
+    .card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 480px;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(12px);
+      border: 2px solid rgba(255, 215, 0, 0.45);
+      border-radius: 24px;
+      padding: 24px 18px;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+    .badge {
+      display: inline-block;
+      background: #c62828;
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      letter-spacing: 1px;
+    }
+    h1 {
+      font-size: 1.65rem;
+      margin-bottom: 8px;
+      color: #ffe082;
+    }
+    p.subtitle {
+      font-size: 0.98rem;
+      color: #e0f2f1;
+      margin-bottom: 18px;
+      line-height: 1.5;
+    }
+    .video-wrap {
+      width: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #000;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+      margin-bottom: 16px;
+    }
+    video {
+      width: 100%;
+      max-height: 62vh;
+      display: block;
+    }
+    .play-btn {
+      width: 100%;
+      padding: 14px 20px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(135deg, #e53935, #b71c1c);
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(229, 57, 53, 0.45);
+      transition: transform 0.15s ease;
+    }
+    .play-btn:active { transform: scale(0.97); }
+    .fallback {
+      display: none;
+      margin-top: 12px;
+      font-size: 0.9rem;
+      color: #ffcc80;
+    }
+    .footer {
+      margin-top: 16px;
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.7);
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="badge">🎄 2026 聖誕快樂 🎅</div>
+    <h1>給貝貝的神秘影片</h1>
+    <p class="subtitle">Ho Ho Ho！聖誕老公公有話要對貝貝說喔～</p>
+
+    <div class="video-wrap">
+      <video id="santaVideo" controls playsinline preload="metadata">
+        <source src="./2026_bebe.mp4" type="video/mp4" />
+        <source src="./2026_bebe.mov" type="video/quicktime" />
+        您的瀏覽器不支援影片播放。
+      </video>
+    </div>
+
+    <button class="play-btn" onclick="playVideo()">🎬 點這裡播放聖誕老公公的話</button>
+    <p id="fallbackMsg" class="fallback">🎅 聖誕老公公的影片正在準備中，請確認已上傳 2026_bebe.mp4！</p>
+    <div class="footer">✨ Merry Christmas ✨</div>
+  </div>
+
+  <script>
+    const video = document.getElementById('santaVideo');
+    const fallback = document.getElementById('fallbackMsg');
+
+    function playVideo() {
+      video.play().catch(() => {});
+      if (video.requestFullscreen) {
+        video.requestFullscreen().catch(() => {});
+      }
+    }
+
+    video.addEventListener('error', () => {
+      fallback.style.display = 'block';
+    }, true);
+
+    // Create gentle snowflakes
+    for (let i = 0; i < 18; i++) {
+      const s = document.createElement('div');
+      s.className = 'snow';
+      s.textContent = i % 2 === 0 ? '❄' : '✨';
+      s.style.left = Math.random() * 100 + 'vw';
+      s.style.animationDuration = (4 + Math.random() * 5) + 's';
+      s.style.animationDelay = (-Math.random() * 5) + 's';
+      s.style.opacity = 0.4 + Math.random() * 0.5;
+      document.body.appendChild(s);
+    }
+  </script>
+</body>
+</html>
